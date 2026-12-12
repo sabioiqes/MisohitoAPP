@@ -53,7 +53,7 @@
 <div id="gloss"><span class="hint">単語を押すと、ここに現代語訳が出ます。</span></div>
 <details id="trace"><summary>仕組みを見る（生成の道筋）</summary><ol id="steps"></ol></details>
 <button id="generate">詠む</button>
-<div id="copyRow"><button id="copyNormal">コピー（横書き）</button><button id="copyPseudo">コピー（疑似縦書き）</button><span id="copyMsg"></span></div>
+<div id="copyRow"><button id="deepl" style="display:none">DeepLで訳す</button><button id="copyNormal">コピー（横書き）</button><button id="copyPseudo">コピー（疑似縦書き）</button><span id="copyMsg"></span></div>
 <p class="note">試作版：枕詞20種と少しずつ増やしている語彙で生成しています。枕詞なしでも作れます。生成に人工知能は使っていません。</p>
 
 <script>
@@ -1170,6 +1170,7 @@ function showGloss(word, el) {
 function render() {
   currentStyle = document.getElementById("styleMode").value;
   document.getElementById("makuraLabel").style.display = currentStyle === "classical" ? "" : "none";
+  document.getElementById("deepl").style.display = currentStyle === "english" ? "" : "none";
   const result = currentStyle === "modern" ? ModernMode.generate()
     : currentStyle === "english" ? EnglishMode.generate()
     : generate(document.getElementById("makuraMode").value);
@@ -1204,6 +1205,10 @@ function render() {
 
 document.getElementById("generate").addEventListener("click", render);
 document.getElementById("styleMode").addEventListener("change", render);
+document.getElementById("deepl").addEventListener("click", () => {
+  const text = currentKus.map((ku) => ku.map((w) => w.s).join(" ")).join("\n");
+  window.open("https://www.deepl.com/en/translator#en/ja/" + encodeURIComponent(text), "_blank");
+});
 document.getElementById("copyNormal").addEventListener("click", () => copyText(poemTextHorizontal(), "横書きでコピーしました"));
 document.getElementById("copyPseudo").addEventListener("click", () => copyText(poemTextPseudoVertical(), "疑似縦書きでコピーしました"));
 render();
